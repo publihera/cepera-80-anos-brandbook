@@ -1,0 +1,982 @@
+/* ==========================================================================
+   Cepêra 80 Anos — Brand Book Case Study
+   Visual architecture inspired by Primary Studio (primary.studio/work/owner)
+   ========================================================================== */
+
+:root {
+  --bg-gallery: #FAFAFA;
+  --bg-paper: #EFEFE8;
+  --bg-cream: #FEF5A8;
+  --ink-primary: #0F0F0F;
+  --ink-muted: #737370;
+  --ink-subtle: #838383;
+  --white: #FFFFFF;
+
+  /* Cepêra Official Brand Palette */
+  --cepera-herb: #004A00;
+  --cepera-garden: #008200;
+  --cepera-lime: #A1D302;
+  --cepera-cream: #FEF5A8;
+  --cepera-paprika: #FF9A35;
+  --cepera-red: #EF3F0F;
+
+  --container-max: 1440px;
+  --outer-pad: 20px;
+  --grid-gap: 40px;
+  --footer-height: 88vh;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ink-primary);
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  color: var(--ink-primary);
+  background-color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Main stack sits above fixed curtain footer */
+.page-wrapper {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg-gallery);
+  margin-bottom: var(--footer-height);
+}
+
+/* ==========================================================================
+   Sticky Top Header (0–80px)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 80px;
+  background-color: rgba(250, 250, 250, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(15, 15, 15, 0.06);
+}
+
+.header-inner {
+  max-width: var(--container-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--outer-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink-primary);
+}
+
+.header-logo-img {
+  height: 30px;
+  width: auto;
+}
+
+.header-edition {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.header-pills {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(15, 15, 15, 0.16);
+  border-radius: 999px;
+  padding: 3px;
+  background: var(--white);
+}
+
+.nav-pill {
+  text-decoration: none;
+  color: var(--ink-primary);
+  font-size: 15px;
+  line-height: 1;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-pill:hover {
+  background-color: var(--bg-paper);
+}
+
+.cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 15, 15, 0.16);
+  background: var(--white);
+  color: var(--ink-primary);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cta-pill:hover {
+  border-color: var(--ink-primary);
+}
+
+.cta-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cepera-herb);
+  color: var(--cepera-lime);
+  display: grid;
+  place-items: center;
+}
+
+.cta-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.15;
+}
+
+.cta-main {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cta-sub {
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Hero Full-Bleed (16:9) + Stepped Architectural Tabs
+   ========================================================================== */
+.hero-section {
+  width: 100%;
+  background: var(--bg-gallery);
+}
+
+.hero-frame {
+  position: relative;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 80px);
+  overflow: hidden;
+  background: var(--cepera-herb);
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes heroPulse {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.06) translate(-1.5%, -1%); }
+}
+
+.hero-contour-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image: repeating-radial-gradient(
+    circle at 50% 50%,
+    transparent 0,
+    transparent 44px,
+    rgba(254, 245, 168, 0.7) 45px,
+    transparent 46px
+  );
+}
+
+.hero-seal-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+}
+
+.hero-seal-card {
+  width: min(290px, 34vw);
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-seal-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 28px 44px rgba(0, 20, 0, 0.45));
+}
+
+.hero-tabs {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.arch-tab {
+  background: var(--white);
+  color: var(--ink-primary);
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+}
+
+/* ==========================================================================
+   Asymmetric 2-Column Editorial Overview (330px left offset)
+   ========================================================================== */
+.editorial-section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 120px var(--outer-pad) 100px;
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 980px);
+  gap: 0 20px;
+  align-items: start;
+}
+
+.editorial-label {
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.editorial-lead p {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Showcase Stack (1400px live grid, 40px gap, 0px corners, no shadows)
+   ========================================================================== */
+.showcase-stack {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--outer-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+}
+
+.split-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.media-tile {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: var(--bg-paper);
+}
+
+.tile-4-5 {
+  aspect-ratio: 4 / 5;
+}
+
+.tile-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.media-tile > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board-fit > img {
+  object-fit: contain;
+  padding: 20px;
+}
+
+.board-cream {
+  background-color: var(--cepera-cream);
+}
+
+.board-paper {
+  background-color: var(--bg-paper);
+}
+
+.zoomable {
+  cursor: zoom-in;
+}
+
+.zoomable:hover > img {
+  transform: scale(1.015);
+}
+
+.tile-micro-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Interactive Seal Anatomy Tile (Row 1 Right)
+   ========================================================================== */
+.interactive-anatomy {
+  background-color: var(--cepera-cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+}
+
+.anatomy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.anatomy-tabs {
+  display: inline-flex;
+  border: 1px solid rgba(0, 74, 0, 0.25);
+  border-radius: 999px;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.anatomy-tab {
+  border: 0;
+  background: transparent;
+  color: var(--cepera-herb);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.anatomy-tab.is-active {
+  background: var(--cepera-herb);
+  color: var(--white);
+}
+
+.anatomy-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 12px 0;
+}
+
+.anatomy-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+}
+
+.svg-grid-layer {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.anatomy-stage[data-mode="grid"] .svg-grid-layer {
+  opacity: 1;
+}
+
+.svg-spec-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  fill: #004A00;
+  letter-spacing: 0.05em;
+}
+
+.svg-diecut-outer {
+  fill: #FEF5A8;
+  stroke: #004A00;
+  stroke-width: 3.5;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.svg-diecut-inner {
+  fill: none;
+  stroke: #004A00;
+  stroke-width: 3;
+}
+
+.svg-numerals {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 146px;
+  letter-spacing: -0.05em;
+  fill: #004A00;
+}
+
+.svg-anos {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  letter-spacing: 0.08em;
+  fill: #004A00;
+}
+
+.svg-shield {
+  fill: #004A00;
+}
+
+.svg-shield-arc {
+  stroke: #A1D302;
+}
+
+.svg-cepera {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 46px;
+  font-style: italic;
+  fill: #FFFFFF;
+}
+
+.svg-desde {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  fill: #A1D302;
+}
+
+/* Grid mode turns shapes into technical blueprint outlines */
+.anatomy-stage[data-mode="grid"] .svg-diecut-outer {
+  fill: transparent;
+  stroke-dasharray: 5 3;
+  stroke-width: 2;
+}
+.anatomy-stage[data-mode="grid"] .svg-numerals,
+.anatomy-stage[data-mode="grid"] .svg-anos,
+.anatomy-stage[data-mode="grid"] .svg-shield {
+  fill: transparent;
+  stroke: #004A00;
+  stroke-width: 1.5;
+}
+.anatomy-stage[data-mode="grid"] .svg-cepera {
+  fill: transparent;
+  stroke: #004A00;
+  stroke-width: 1.2;
+}
+.anatomy-stage[data-mode="grid"] .svg-desde {
+  fill: #004A00;
+}
+
+/* Mono mode */
+.anatomy-stage[data-mode="mono"] .svg-diecut-outer {
+  fill: #FFFFFF;
+  stroke: #0F0F0F;
+}
+.anatomy-stage[data-mode="mono"] .svg-diecut-inner {
+  stroke: #0F0F0F;
+}
+.anatomy-stage[data-mode="mono"] .svg-numerals,
+.anatomy-stage[data-mode="mono"] .svg-anos,
+.anatomy-stage[data-mode="mono"] .svg-shield {
+  fill: #0F0F0F;
+}
+.anatomy-stage[data-mode="mono"] .svg-shield-arc {
+  stroke: #FFFFFF;
+}
+.anatomy-stage[data-mode="mono"] .svg-desde {
+  fill: #FFFFFF;
+}
+
+.anatomy-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--cepera-herb);
+  border-top: 1px solid rgba(0, 74, 0, 0.15);
+  padding-top: 12px;
+}
+
+.anatomy-ratio {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+}
+
+/* ==========================================================================
+   Kinetic Motif & Brand Pillars Tile (Row 5 Right, Primary Row 4 pattern)
+   ========================================================================== */
+.motif-tile {
+  background: radial-gradient(circle at 18% 50%, #008200 0%, #004A00 58%, #002900 100%);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  padding: 48px;
+}
+
+.motif-contours {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-image: repeating-radial-gradient(
+    circle at 14% 50%,
+    transparent 0,
+    transparent 34px,
+    rgba(161, 211, 2, 0.65) 35px,
+    transparent 36px
+  );
+}
+
+.motif-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.motif-mark img {
+  width: 130px;
+  height: auto;
+}
+
+.pillar-stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pillar-stack li {
+  font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.34);
+  transition: color 0.35s ease, transform 0.35s ease;
+  cursor: pointer;
+}
+
+.pillar-stack li.is-highlighted {
+  color: var(--cepera-lime);
+  transform: translateX(-6px);
+}
+
+/* ==========================================================================
+   Editorial Quote Section (330px left offset, Primary Row 6 pattern)
+   ========================================================================== */
+.quote-section {
+  padding: 90px 0;
+}
+
+.quote-column {
+  margin-left: 330px;
+  max-width: 800px;
+}
+
+.editorial-quote {
+  margin: 0 0 28px;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.quote-author {
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.quote-role {
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Live Color System Spec Card (Row 7 Right, Primary Row 9 pattern)
+   ========================================================================== */
+.color-spec-tile {
+  background: var(--bg-paper);
+  display: flex;
+  flex-direction: column;
+}
+
+.color-spec-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--white);
+  border-bottom: 1px solid rgba(15, 15, 15, 0.08);
+}
+
+.palette-toggle {
+  border: 1px solid rgba(15, 15, 15, 0.2);
+  background: var(--bg-gallery);
+  color: var(--ink-primary);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.palette-toggle:hover {
+  background: var(--ink-primary);
+  color: var(--white);
+}
+
+.color-bars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  min-height: 0;
+}
+
+.color-bar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px 12px;
+  transition: background-color 0.65s ease, flex 0.2s ease;
+  cursor: pointer;
+}
+
+.color-bar:hover {
+  filter: brightness(1.04);
+}
+
+.color-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+.color-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.copy-toast {
+  position: absolute;
+  top: 60px;
+  right: 16px;
+  background: var(--ink-primary);
+  color: var(--white);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.copy-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Related Plates ("Explorar o sistema", Primary "See more sprints" pattern)
+   ========================================================================== */
+.related-section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 120px var(--outer-pad) 100px;
+}
+
+.related-heading {
+  margin: 0 0 40px;
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.related-card {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-paper);
+}
+
+.related-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.related-card:hover img {
+  transform: scale(1.03);
+}
+
+.related-tab {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Curtain-Reveal Dark Footer (Primary Studio signature)
+   ========================================================================== */
+.curtain-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--footer-height);
+  z-index: 1;
+  background-color: var(--ink-primary);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.footer-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 40px 14px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: var(--white);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-pill-cta:hover {
+  border-color: var(--white);
+  transform: scale(1.015);
+}
+
+.footer-lime-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #C8FF54;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.footer-cta-label {
+  font-size: clamp(24px, 4vw, 54px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* ==========================================================================
+   Lightbox & Technical Specs Modal
+   ========================================================================== */
+.lightbox,
+.specs-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 15, 15, 0.92);
+  display: none;
+  place-items: center;
+  padding: 32px;
+}
+
+.lightbox.is-open,
+.specs-modal.is-open {
+  display: grid;
+}
+
+.lightbox-close,
+.specs-close {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: var(--white);
+  font-size: 16px;
+}
+
+.lightbox-inner {
+  max-width: 1280px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.lightbox-inner img {
+  max-height: 80vh;
+  width: auto;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  text-align: center;
+}
+
+.specs-card {
+  position: relative;
+  width: min(720px, 100%);
+  background: var(--white);
+  color: var(--ink-primary);
+  padding: 32px;
+}
+
+.specs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.specs-header h3 {
+  margin: 6px 0 0;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.specs-close {
+  position: static;
+  border-color: rgba(15, 15, 15, 0.2);
+  color: var(--ink-primary);
+}
+
+.specs-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(15, 15, 15, 0.1);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.spec-key {
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .editorial-lead p {
+    font-size: 24px;
+  }
+
+  .quote-column {
+    margin-left: 0;
+  }
+
+  .related-heading {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --grid-gap: 20px;
+    --footer-height: 60vh;
+  }
+
+  .header-pills {
+    display: none;
+  }
+
+  .split-row,
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .color-bars {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(5, 1fr);
+  }
+
+  .motif-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
