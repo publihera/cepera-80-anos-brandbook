@@ -489,6 +489,18 @@ button {
   fill: #A1D302;
 }
 
+.svg-cepera-wireframe {
+  opacity: 0;
+}
+
+.anatomy-stage[data-mode="grid"] .svg-cepera-img {
+  opacity: 0;
+}
+
+.anatomy-stage[data-mode="grid"] .svg-cepera-wireframe {
+  opacity: 1;
+}
+
 /* Grid mode turns shapes into technical blueprint outlines */
 .anatomy-stage[data-mode="grid"] .svg-diecut-outer {
   fill: transparent;
